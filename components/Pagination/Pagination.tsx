@@ -6,24 +6,33 @@ interface PaginationProps {
   currentPage: number;
   onPageChange: (selectedPage: number) => void;
 }
-export const Pagination = ({
+
+export default function Pagination({
   pageCount,
   currentPage,
   onPageChange,
-}: PaginationProps) => {
+}: PaginationProps) {
   return (
-    <ReactPaginate
-      forcePage={currentPage - 1}
-      pageCount={pageCount}
-      onPageChange={(event: { selected: number }) =>
-        onPageChange(event.selected + 1)
-      }
-      containerClassName={css.pagination}
-      activeClassName={css.active}
-      previousLabel="<"
-      nextLabel=">"
-    />
+    <nav aria-label="Pagination">
+      <ReactPaginate
+        forcePage={currentPage - 1}
+        pageCount={pageCount}
+        onPageChange={(event: { selected: number }) =>
+          onPageChange(event.selected + 1)
+        }
+        containerClassName={css.pagination}
+        activeClassName={css.active}
+        pageClassName={css.pageItem}
+        pageLinkClassName={css.pageLink}
+        previousClassName={css.pageItem}
+        previousLinkClassName={css.pageLink}
+        nextClassName={css.pageItem}
+        nextLinkClassName={css.pageLink}
+        breakClassName={css.pageItem}
+        breakLinkClassName={css.pageLink}
+        previousLabel="<"
+        nextLabel=">"
+      />
+    </nav>
   );
-};
-
-export default Pagination;
+}

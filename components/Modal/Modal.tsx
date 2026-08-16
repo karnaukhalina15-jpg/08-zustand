@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import css from "@/components/Modal/Modal.module.css";
+import css from "./Modal.module.css";
 
 interface ModalProps {
   isOpen: boolean;

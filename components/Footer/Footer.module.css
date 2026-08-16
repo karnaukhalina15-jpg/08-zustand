@@ -15,8 +15,11 @@
   gap: 20px;
 }
 
+.footer a,
+.footer {
+  color: #374151;
+}
 .footer a {
-  color: #226ec5;
   font-weight: 600;
   text-decoration: none;
 }
